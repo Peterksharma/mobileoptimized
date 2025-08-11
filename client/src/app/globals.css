@@ -1,0 +1,343 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Critical CSS for mobile performance */
+:root {
+  --animation-duration: 0.3s;
+  --scroll-behavior: smooth;
+  
+  /* CSS Variables for Tailwind colors */
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222.2 84% 4.9%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 222.2 84% 4.9%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 222.2 84% 4.9%;
+  --radius: 0.5rem;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+/* Mobile-first optimizations */
+@media (max-width: 768px) {
+  :root {
+    --animation-duration: 0.2s;
+    --scroll-behavior: auto;
+  }
+}
+
+/* Optimize animations for mobile */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Critical above-the-fold styles */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Optimize images for mobile */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Lazy loading optimizations */
+img.lazy {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+img.lazy.loaded {
+  opacity: 1;
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 768px) {
+  /* Reduce animation complexity on mobile */
+  .animate-pulse {
+    animation-duration: 1s;
+  }
+  
+  /* Optimize scroll performance */
+  .scroll-optimized {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: auto;
+  }
+  
+  /* Reduce layout thrashing */
+  .layout-stable {
+    contain: layout style paint;
+  }
+  
+  /* GPU acceleration for mobile */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    will-change: transform;
+  }
+  
+  /* Optimize paint operations */
+  .paint-optimized {
+    will-change: auto;
+    transform: translateZ(0);
+  }
+}
+
+/* Performance optimizations */
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container optimizations - using Tailwind's container instead */
+/* .container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+} */
+
+@media (min-width: 640px) {
+  /* Let Tailwind handle container padding */
+}
+
+@media (min-width: 768px) {
+  /* Let Tailwind handle container padding */
+}
+
+@media (min-width: 1024px) {
+  /* Let Tailwind handle container padding */
+}
+
+@media (min-width: 1280px) {
+  /* Let Tailwind handle container padding */
+}
+
+/* Remove conflicting font size overrides */
+/* .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.text-5xl { font-size: 3rem; line-height: 1; }
+.text-6xl { font-size: 3.75rem; line-height: 1; }
+.text-7xl { font-size: 4.5rem; line-height: 1; }
+.text-8xl { font-size: 6rem; line-height: 1; }
+.text-9xl { font-size: 8rem; line-height: 1; } */
+
+/* Remove conflicting display overrides */
+/* .hidden { display: none; }
+.block { display: block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.inline-block { display: inline-block; } */
+
+/* Remove conflicting alignment overrides */
+/* .items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; } */
+
+/* Remove conflicting text alignment overrides */
+/* .text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; } */
+
+/* Remove conflicting font weight overrides */
+/* .font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+.font-normal { font-weight: 400; } */
+
+/* Remove conflicting padding overrides */
+/* .pt-16 { padding-top: 4rem; }
+.pt-20 { padding-top: 5rem; }
+.pb-16 { padding-bottom: 4rem; }
+.pb-20 { padding-bottom: 5rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; } */
+
+/* Remove conflicting dimension overrides */
+/* .min-h-screen { min-height: 100vh; }
+.w-full { width: 100%; }
+.h-full { height: 100%; } */
+
+/* Remove mobile padding overrides that conflict with Tailwind */
+/* @media (max-width: 768px) {
+  .pt-16 { padding-top: 2rem; }
+  .pt-20 { padding-top: 2.5rem; }
+  .pb-16 { padding-bottom: 2rem; }
+  .pb-20 { padding-bottom: 2.5rem; }
+  .px-4 { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .py-4 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+} */
+
+/* Performance monitoring styles */
+.performance-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mobile touch optimizations */
+@media (max-width: 768px) {
+  /* Optimize touch targets */
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  /* Reduce hover effects on mobile */
+  *:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  
+  /* Optimize scroll snap */
+  .scroll-snap {
+    scroll-snap-type: x mandatory;
+    scroll-behavior: auto;
+  }
+  
+  .scroll-snap > * {
+    scroll-snap-align: start;
+  }
+}
+
+/* Critical rendering path optimizations */
+.critical {
+  contain: layout style paint;
+  will-change: auto;
+}
+
+.non-critical {
+  contain: layout style;
+}
+
+/* Image optimization classes */
+.image-optimized {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Animation performance */
+.animate-optimized {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Mobile-specific animations */
+@media (max-width: 768px) {
+  .animate-optimized {
+    will-change: auto;
+    transform: none;
+    -webkit-transform: none;
+  }
+}
+
+/* Service worker ready indicator */
+.sw-ready {
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.sw-loading {
+  opacity: 0.5;
+}
+
+/* Offline indicator */
+.offline-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #ef4444;
+  color: white;
+  text-align: center;
+  padding: 0.5rem;
+  z-index: 9999;
+  transform: translateY(-100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.offline-indicator.show {
+  transform: translateY(0);
+}
+
+/* Performance budget indicators */
+.performance-warning {
+  border: 2px solid #f59e0b;
+  background: #fef3c7;
+  color: #92400e;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border-radius: 0.25rem;
+}
+
+.performance-error {
+  border: 2px solid #ef4444;
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border-radius: 0.25rem;
+}
